@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   LinkUp design tokens
+   Light is the default. Dark overrides the same variables, so every
+   component keeps working in both themes with no per-theme classes.
+------------------------------------------------------------------- */
+:root {
+  --c-canvas: #f4f6fb;
+  --c-surface: #ffffff;
+  --c-sunken: #eef1f8;
+  --c-sunken-2: #e3e8f3;
+  --c-ink: #1e2638;
+  --c-ink-2: #3d475e;
+  --c-muted: #5e6a82;
+  --c-line: #e2e7f1;
+  --c-line-strong: #cbd3e3;
+  --c-accent: #4361ee;
+  --c-accent-strong: #3249c6;
+  --c-on-accent: #ffffff;
+  --c-coral: #e5654f;
+  --c-danger: #c8402f;
+}
+
+html[data-theme="dark"] {
+  --c-canvas: #0e1220;
+  --c-surface: #151b2d;
+  --c-sunken: #1b2236;
+  --c-sunken-2: #252e47;
+  --c-ink: #e8ecf8;
+  --c-ink-2: #bcc5db;
+  --c-muted: #8e9ab5;
+  --c-line: #252e47;
+  --c-line-strong: #36415f;
+  --c-accent: #8497f7;
+  --c-accent-strong: #a3b1fa;
+  --c-on-accent: #0e1220;
+  --c-coral: #ff7a66;
+  --c-danger: #f0705f;
+}
+
+@theme inline {
+  --font-sans: "Figtree", "Cairo", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-sunken-2: var(--c-sunken-2);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-accent: var(--c-accent);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-on-accent: var(--c-on-accent);
+  --color-coral: var(--c-coral);
+  --color-danger: var(--c-danger);
+
+  /* Radius scale: controls 14px, cards 20px, sheets 28px */
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  /* Soft, blue-tinted shadows, only for things that float */
+  --shadow-lg: 0 6px 18px -6px rgb(30 38 56 / 0.16);
+  --shadow-xl: 0 10px 28px -10px rgb(30 38 56 / 0.18);
+  --shadow-2xl: 0 20px 48px -14px rgb(30 38 56 / 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Stops iOS from zooming in when a field is tapped */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--c-accent) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-md px-4 py-6 sm:max-w-xl sm:px-6 lg:max-w-2xl;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-4 sm:p-6;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-sunken px-4 py-3 text-ink
+      placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-surface
+      focus:outline-none;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3
+      font-semibold text-on-accent transition-colors hover:bg-accent-strong active:scale-[0.98]
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line
+      px-5 py-3 font-semibold text-ink-2 transition-colors hover:bg-sunken;
+  }
+}
